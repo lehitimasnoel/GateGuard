@@ -13,52 +13,75 @@
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
+            padding: 30px;
             background: #f1f5f9;
+            font-family: Arial, sans-serif;
             color: #1e293b;
-        }
-
-        header {
-            background: #1e3a8a;
-            color: white;
-            padding: 22px 35px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        header h2 {
-            margin: 0;
-        }
-
-        .back-link {
-            color: white;
-            text-decoration: none;
-            background: #2563eb;
-            padding: 10px 16px;
-            border-radius: 6px;
         }
 
         .container {
             max-width: 1250px;
-            margin: 30px auto;
-            padding: 0 20px;
+            margin: auto;
+        }
+
+        .header {
+            background: #12305a;
+            color: white;
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            color: #dbeafe;
+            margin: 0;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #167a70;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: #11645c;
         }
 
         .panel {
             background: white;
             padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,.06);
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0000000d;
+        }
+
+        .panel h2 {
+            color: #12305a;
+            margin-top: 0;
+        }
+
+        .description {
+            color: #64748b;
         }
 
         .filters {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
-            margin: 20px 0;
+            margin: 22px 0;
         }
 
         input, select {
@@ -66,11 +89,16 @@
             border: 1px solid #cbd5e1;
             border-radius: 6px;
             font-size: 14px;
+            background: white;
         }
 
         input {
             flex: 1;
             min-width: 220px;
+        }
+
+        select {
+            min-width: 150px;
         }
 
         button {
@@ -82,8 +110,12 @@
         }
 
         .search-btn {
-            background: #2563eb;
+            background: #167a70;
             color: white;
+        }
+
+        .search-btn:hover {
+            background: #11645c;
         }
 
         .reset-btn {
@@ -111,6 +143,17 @@
         }
 
         th {
+            background: #f8fafc;
+            color: #334155;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        tbody tr:hover {
             background: #f8fafc;
         }
 
@@ -146,33 +189,39 @@
         .revoke-btn {
             background: #dc2626;
             color: white;
+            padding: 9px 13px;
+        }
+
+        .revoke-btn:hover {
+            background: #b91c1c;
         }
 
         .message {
-            padding: 12px;
-            border-radius: 6px;
+            padding: 13px 16px;
+            border-radius: 8px;
             margin-bottom: 15px;
         }
 
         .success {
             background: #dcfce7;
             color: #166534;
+            border: 1px solid #bbf7d0;
         }
 
         .error {
             background: #fee2e2;
             color: #991b1b;
+            border: 1px solid #fecaca;
         }
 
         .empty {
             text-align: center;
-            padding: 30px;
+            padding: 35px;
             color: #64748b;
         }
 
-        
         .pagination {
-            margin-top: 20px;
+            margin-top: 22px;
             font-size: 14px;
         }
 
@@ -194,14 +243,29 @@
             text-decoration: none;
         }
 
-
         @media (max-width: 600px) {
-            header {
-                padding: 18px;
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
             }
 
             .panel {
                 padding: 15px;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            input, select, .search-btn, .reset-btn {
+                width: 100%;
             }
         }
     </style>
@@ -209,17 +273,27 @@
 
 <body>
 
-<header>
-    <h2>GateGuard | Visitor Pass Management</h2>
-    <a href="{{ route('dashboard') }}" class="back-link">Back to Dashboard</a>
-</header>
-
 <div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Visitor Pass Management</h1>
+            <p class="subtitle">
+                View, search, monitor, and revoke visitor QR passes.
+            </p>
+        </div>
+
+        <a href="{{ route('dashboard') }}" class="back-link">
+            Back to Dashboard
+        </a>
+    </div>
 
     <div class="panel">
 
         <h2>Visitor QR Passes</h2>
-        <p>View, search, monitor, and revoke visitor QR passes.</p>
+        <p class="description">
+            Manage visitor pass status and validity.
+        </p>
 
         @if(session('success'))
             <div class="message success">
@@ -276,23 +350,34 @@
                     @forelse($passes as $pass)
                         <tr>
                             <td>{{ $pass->visitor->reference_code ?? 'N/A' }}</td>
+
                             <td>{{ $pass->visitor->full_name ?? 'Unknown' }}</td>
+
                             <td>
                                 {{ $pass->visitor?->visit_date?->format('M d, Y') ?? 'N/A' }}
                             </td>
-                            <td>{{ $pass->valid_from?->format('M d, Y h:i A') }}</td>
-                            <td>{{ $pass->expires_at?->format('M d, Y h:i A') }}</td>
+
+                            <td>
+                                {{ $pass->valid_from?->format('M d, Y h:i A') }}
+                            </td>
+
+                            <td>
+                                {{ $pass->expires_at?->format('M d, Y h:i A') }}
+                            </td>
+
                             <td>
                                 <span class="status {{ strtolower($pass->status) }}">
                                     {{ ucfirst($pass->status) }}
                                 </span>
                             </td>
+
                             <td>
                                 @if($pass->status === 'active')
                                     <form method="POST"
                                           action="{{ route('admin.visitor-pass-management.revoke', $pass->id) }}"
                                           onsubmit="return confirm('Are you sure you want to revoke this visitor QR pass?');">
                                         @csrf
+
                                         <button type="submit" class="revoke-btn">
                                             Revoke Pass
                                         </button>

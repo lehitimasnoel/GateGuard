@@ -159,17 +159,23 @@
     <div class="cards">
 
         <!-- QR Scanner -->
-        <a href="#" class="card">
+        <a href="{{ route('guard.qr-scanner.index') }}" class="card">
             <h3>QR Scanner</h3>
-            <p>Scan and verify visitor QR passes.</p>
-            <span class="card-action">Coming Soon</span>
+            <p>Scan and verify visitor QR passes using your phone camera.</p>
+            <span class="card-action">Open QR Scanner →</span>
         </a>
 
+        <!-- <a href="{{ route('visitors.create') }}" class="card">
+            <h3>Visitor Registration</h3>
+            <p>Open the visitor registration form for guests who need assistance registering.</p>
+            <span class="card-action">Register Visitor →</span>
+        </a> -->
+
         <!-- Visitor Activity -->
-        <a href="#" class="card">
+        <a href="{{ route('guard.visitor-activity.index') }}" class="card">
             <h3>Visitor Activity</h3>
-            <p>Monitor today's visitor entries and exits.</p>
-            <span class="card-action">Coming Soon</span>
+            <p>Monitor today's approved and denied visitor scans.</p>
+            <span class="card-action">View Visitor Activity →</span>
         </a>
 
         <!-- Access Logs -->

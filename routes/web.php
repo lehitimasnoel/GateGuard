@@ -12,6 +12,9 @@ use App\Http\Controllers\KioskDeviceController;
 use App\Http\Controllers\DeviceEventController;
 use App\Http\Controllers\GateOverrideController;
 use App\Http\Controllers\GuardGateOverrideController;
+use App\Http\Controllers\ReportsController;
+use App\Http\Controllers\GuardQrScannerController;
+use App\Http\Controllers\GuardVisitorActivityController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -84,6 +87,10 @@ Route::get('/admin/gate-overrides', [GateOverrideController::class, 'index'])
 
 Route::post('/admin/gate-overrides/{id}/review', [GateOverrideController::class, 'review'])
     ->name('admin.gate-overrides.review');
+
+    // Reports Dashboard
+Route::get('/admin/reports', [ReportsController::class, 'index'])
+    ->name('admin.reports.index');
 });
 
 Route::middleware(['auth', 'role:security_guard'])->group(function () {
@@ -97,6 +104,16 @@ Route::get('/guard/gate-overrides', [GuardGateOverrideController::class, 'index'
 
 Route::post('/guard/gate-overrides', [GuardGateOverrideController::class, 'store'])
     ->name('guard.gate-overrides.store');
+
+        // Guard QR Scanner
+    Route::get('/guard/qr-scanner', [GuardQrScannerController::class, 'index'])
+        ->name('guard.qr-scanner.index');
+
+    Route::post('/guard/qr-scanner/validate', [GuardQrScannerController::class, 'validate'])
+        ->name('guard.qr-scanner.validate');
+
+        Route::get('/guard/visitor-activity', [GuardVisitorActivityController::class, 'index'])
+    ->name('guard.visitor-activity.index');
 });
 
 // Public Visitor Registration

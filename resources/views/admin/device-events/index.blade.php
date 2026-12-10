@@ -3,105 +3,156 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GateGuard | Device Events</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GateGuard | Device Events Monitoring</title>
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
+            padding: 30px;
             font-family: Arial, sans-serif;
             background: #f1f5f9;
             color: #1e293b;
         }
 
-        header {
-            background: #1e40af;
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .header {
+            background: #12305a;
             color: white;
-            padding: 20px 30px;
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 15px;
         }
 
-        header h2 { margin: 0; }
+        .header h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #dbeafe;
+        }
 
         .back {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #167a70;
             color: white;
             text-decoration: none;
-            background: #1d4ed8;
-            padding: 10px 16px;
-            border-radius: 6px;
+            border-radius: 7px;
+            font-weight: bold;
         }
 
-        .container {
-            max-width: 1400px;
-            margin: 30px auto;
-            padding: 0 20px;
+        .back:hover {
+            background: #11645c;
         }
 
         .panel {
             background: white;
-            padding: 22px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,.06);
+            padding: 25px;
+            border-radius: 12px;
             margin-bottom: 22px;
+            box-shadow: 0 4px 15px #0000000d;
+        }
+
+        .panel h2 {
+            color: #12305a;
+            margin-top: 0;
         }
 
         .filters {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 12px;
+            margin-top: 20px;
         }
 
-        input, select, button {
+        input, select {
             width: 100%;
             padding: 11px;
             border: 1px solid #cbd5e1;
             border-radius: 6px;
+            font: inherit;
             font-size: 14px;
         }
 
         button {
-            background: #1d4ed8;
-            color: white;
+            width: 100%;
+            padding: 11px 14px;
             border: none;
+            border-radius: 6px;
             cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            background: #167a70;
+            color: white;
         }
 
-        button:hover { background: #1e40af; }
-
-        .success-message {
-            background: #dcfce7;
-            color: #166534;
-            padding: 14px;
-            border-radius: 6px;
-            margin-bottom: 15px;
+        button:hover {
+            background: #11645c;
         }
 
         .reset {
-            display: inline-block;
-            padding: 11px;
-            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 11px 14px;
             text-decoration: none;
             background: #e2e8f0;
             color: #1e293b;
             border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
         }
 
-        .table-wrapper { overflow-x: auto; }
+        .reset:hover {
+            background: #cbd5e1;
+        }
+
+        .success-message {
+            background: #dcfce7;
+            color: #166534;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #bbf7d0;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #fecaca;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 1000px;
+            min-width: 1100px;
         }
 
         th, td {
-            padding: 13px;
+            padding: 14px;
             border-bottom: 1px solid #e2e8f0;
             text-align: left;
             font-size: 13px;
@@ -110,12 +161,18 @@
 
         th {
             background: #f8fafc;
-            color: #475569;
+            color: #334155;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
         }
 
         .badge {
             display: inline-block;
-            padding: 5px 9px;
+            padding: 6px 10px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
@@ -153,18 +210,23 @@
         }
 
         .acknowledge-button {
-            background: #15803d;
-            padding: 8px 12px;
+            background: #167a70;
+        }
+
+        .acknowledge-button:hover {
+            background: #11645c;
+        }
+
+        .completed {
+            color: #166534;
+            font-weight: bold;
         }
 
         .empty {
             text-align: center;
-            padding: 30px;
+            padding: 35px;
             color: #64748b;
         }
-
-        .pagination { margin-top: 20px; }
-        .pagination svg { width: 16px; height: 16px; }
 
         pre {
             white-space: pre-wrap;
@@ -172,24 +234,103 @@
             max-width: 250px;
             margin: 0;
             font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #475569;
+        }
+
+        .pagination {
+            margin-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .pagination-info {
+            color: #64748b;
+        }
+
+        .pagination-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .pagination-links a,
+        .pagination-links span {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .pagination-links a {
+            background: #f1f5f9;
+            color: #12305a;
+        }
+
+        .pagination-links a:hover {
+            background: #e2e8f0;
+        }
+
+        .pagination-links .active {
+            background: #12305a;
+            color: white;
+            font-weight: bold;
+        }
+
+        .pagination-links .disabled {
+            background: #f1f5f9;
+            color: #94a3b8;
         }
 
         @media (max-width: 600px) {
-            header { padding: 18px; }
-            .container { padding: 0 12px; }
-            .panel { padding: 15px; }
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .pagination {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<header>
-    <h2>GateGuard | Device Events Monitoring</h2>
-    <a href="{{ route('dashboard') }}" class="back">Back to Dashboard</a>
-</header>
-
 <div class="container">
+
+    <div class="header">
+        <div>
+            <h1>Device Events Monitoring</h1>
+            <p>Monitor kiosk device events, errors, and acknowledgment records.</p>
+        </div>
+
+        <a href="{{ route('dashboard') }}" class="back">
+            Back to Dashboard
+        </a>
+    </div>
 
     @if (session('success'))
         <div class="success-message">
@@ -198,17 +339,22 @@
     @endif
 
     @if ($errors->any())
-        <div class="panel">
-            @foreach ($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
+        <div class="error">
+            <strong>Please correct the following:</strong>
+
+            <ul>
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
         </div>
     @endif
 
     <div class="panel">
-        <h3>Search and Filter Events</h3>
+        <h2>Search and Filter Events</h2>
 
         <form method="GET" action="{{ route('admin.device-events.index') }}">
+
             <div class="filters">
 
                 <input
@@ -220,6 +366,7 @@
 
                 <select name="severity">
                     <option value="">All Severity Levels</option>
+
                     @foreach (['low', 'medium', 'high', 'critical'] as $level)
                         <option value="{{ $level }}"
                             {{ request('severity') === $level ? 'selected' : '' }}>
@@ -230,10 +377,12 @@
 
                 <select name="acknowledgment">
                     <option value="">All Acknowledgment Statuses</option>
+
                     <option value="pending"
                         {{ request('acknowledgment') === 'pending' ? 'selected' : '' }}>
                         Pending
                     </option>
+
                     <option value="acknowledged"
                         {{ request('acknowledgment') === 'acknowledged' ? 'selected' : '' }}>
                         Acknowledged
@@ -246,7 +395,9 @@
                     value="{{ request('date') }}"
                 >
 
-                <button type="submit">Apply Filters</button>
+                <button type="submit">
+                    Apply Filters
+                </button>
 
                 <a href="{{ route('admin.device-events.index') }}" class="reset">
                     Reset Filters
@@ -257,10 +408,11 @@
     </div>
 
     <div class="panel">
-        <h3>Device Event History</h3>
+        <h2>Device Event History</h2>
 
         <div class="table-wrapper">
             <table>
+
                 <thead>
                     <tr>
                         <th>Device</th>
@@ -275,13 +427,18 @@
                 </thead>
 
                 <tbody>
+
                     @forelse ($events as $event)
+
                         <tr>
+
                             <td>
                                 {{ $event->kioskDevice?->device_name ?? 'Unknown Device' }}
                             </td>
 
-                            <td>{{ $event->event_type }}</td>
+                            <td>
+                                {{ $event->event_type }}
+                            </td>
 
                             <td>
                                 <span class="badge {{ strtolower($event->severity) }}">
@@ -289,7 +446,9 @@
                                 </span>
                             </td>
 
-                            <td>{{ $event->message }}</td>
+                            <td>
+                                {{ $event->message }}
+                            </td>
 
                             <td>
                                 @if ($event->details)
@@ -304,47 +463,116 @@
                             </td>
 
                             <td>
+
                                 @if ($event->acknowledged_at)
-                                    <span class="badge acknowledged">Acknowledged</span>
+
+                                    <span class="badge acknowledged">
+                                        Acknowledged
+                                    </span>
+
                                     <br><br>
+
                                     {{ $event->acknowledgedBy?->name ?? 'Administrator' }}
+
                                     <br>
+
                                     {{ $event->acknowledged_at->format('M d, Y h:i A') }}
+
                                 @else
-                                    <span class="badge pending">Pending</span>
+
+                                    <span class="badge pending">
+                                        Pending
+                                    </span>
+
                                 @endif
+
                             </td>
 
                             <td>
+
                                 @if (!$event->acknowledged_at)
-                                    <form method="POST"
+
+                                    <form
+                                        method="POST"
                                         action="{{ route('admin.device-events.acknowledge', $event->id) }}"
-                                        onsubmit="return confirm('Acknowledge this device event?')">
+                                        onsubmit="return confirm('Acknowledge this device event?')"
+                                    >
                                         @csrf
 
                                         <button type="submit" class="acknowledge-button">
                                             Acknowledge
                                         </button>
                                     </form>
+
                                 @else
-                                    Completed
+
+                                    <span class="completed">
+                                        Completed
+                                    </span>
+
                                 @endif
+
                             </td>
+
                         </tr>
+
                     @empty
+
                         <tr>
                             <td colspan="8" class="empty">
                                 No device events found.
                             </td>
                         </tr>
+
                     @endforelse
+
                 </tbody>
             </table>
         </div>
 
         <div class="pagination">
-            {{ $events->links() }}
+
+            <div class="pagination-info">
+                Showing
+                {{ $events->firstItem() ?? 0 }}
+                to
+                {{ $events->lastItem() ?? 0 }}
+                of
+                {{ $events->total() }} records
+            </div>
+
+            @if ($events->hasPages())
+
+                <div class="pagination-links">
+
+                    @if ($events->onFirstPage())
+                        <span class="disabled">Previous</span>
+                    @else
+                        <a href="{{ $events->previousPageUrl() }}">Previous</a>
+                    @endif
+
+                    @foreach ($events->getUrlRange(1, $events->lastPage()) as $page => $url)
+
+                        @if ($page == $events->currentPage())
+                            <span class="active">{{ $page }}</span>
+                        @else
+                            <a href="{{ $url }}">{{ $page }}</a>
+                        @endif
+
+                    @endforeach
+
+                    @if ($events->hasMorePages())
+                        <a href="{{ $events->nextPageUrl() }}">Next</a>
+                    @else
+                        <span class="disabled">Next</span>
+                    @endif
+
+                </div>
+
+            @endif
+
         </div>
+
     </div>
 
 </div>

@@ -25,30 +25,40 @@
         }
 
         .header {
+            background: #12305a;
+            color: white;
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 15px;
-            margin-bottom: 25px;
         }
 
         h1 {
-            color: #12305a;
-            margin-bottom: 5px;
+            margin: 0 0 8px;
+            font-size: 26px;
         }
 
         .subtitle {
-            color: #64748b;
+            color: #dbeafe;
+            margin: 0;
         }
 
         .back-link {
             display: inline-block;
             padding: 11px 18px;
-            background: #12305a;
+            background: #167a70;
             color: white;
             text-decoration: none;
             border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background: #11645c;
         }
 
         .card {
@@ -62,9 +72,10 @@
         .success-message {
             background: #dcfce7;
             color: #166534;
-            padding: 14px;
+            padding: 14px 18px;
             border-radius: 8px;
             margin-bottom: 20px;
+            border: 1px solid #bbf7d0;
         }
 
         .count {
@@ -94,6 +105,17 @@
         th {
             background: #f8fafc;
             color: #334155;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        td {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
         }
 
         .reference {
@@ -128,18 +150,19 @@
             color: white;
             cursor: pointer;
             font-weight: bold;
+            transition: 0.2s;
         }
 
         .approve-btn {
             background: #15803d;
         }
 
-        .reject-btn {
-            background: #dc2626;
-        }
-
         .approve-btn:hover {
             background: #166534;
+        }
+
+        .reject-btn {
+            background: #dc2626;
         }
 
         .reject-btn:hover {
@@ -152,13 +175,25 @@
             color: #64748b;
         }
 
+        .empty h3 {
+            color: #12305a;
+        }
+
         @media (max-width: 600px) {
             body {
                 padding: 15px;
             }
 
+            .header {
+                padding: 20px;
+            }
+
             .card {
                 padding: 15px;
+            }
+
+            h1 {
+                font-size: 22px;
             }
         }
     </style>
@@ -197,7 +232,9 @@
 
             <div class="empty">
                 <h3>No Pending Visitor Passes</h3>
-                <p>There are currently no visitor registrations waiting for approval.</p>
+                <p>
+                    There are currently no visitor registrations waiting for approval.
+                </p>
             </div>
 
         @else

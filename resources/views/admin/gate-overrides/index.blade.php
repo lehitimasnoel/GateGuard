@@ -4,99 +4,172 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>GateGuard | Gate Override Requests</title>
+    <title>GateGuard | Gate Override Management</title>
 
     <style>
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
             margin: 0;
-            padding: 25px;
+            padding: 30px;
             font-family: Arial, sans-serif;
             background: #f1f5f9;
             color: #1e293b;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1250px;
             margin: auto;
         }
 
         .header {
-            background: #1e3a8a;
+            background: #12305a;
             color: white;
-            padding: 22px;
-            border-radius: 10px;
-            margin-bottom: 22px;
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
-        .header h1 { margin: 0 0 8px; }
-        .header p { margin: 0; }
+        .header h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+        }
+
+        .header p {
+            margin: 0;
+            color: #dbeafe;
+        }
+
+        .back {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #167a70;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .back:hover {
+            background: #11645c;
+        }
 
         .panel {
             background: white;
-            padding: 22px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,.05);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 15px #0000000d;
+        }
+
+        .panel h2 {
+            color: #12305a;
+            margin-top: 0;
         }
 
         .filters {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
+            margin-top: 20px;
         }
 
         input, select, textarea {
-            padding: 10px;
+            padding: 11px;
             border: 1px solid #cbd5e1;
             border-radius: 6px;
             font: inherit;
+            font-size: 14px;
         }
 
-        input { flex: 1; min-width: 180px; }
+        input {
+            flex: 1;
+            min-width: 220px;
+        }
 
         button, .reset {
-            padding: 10px 15px;
+            padding: 11px 16px;
             border: none;
             border-radius: 6px;
             cursor: pointer;
             text-decoration: none;
             font-weight: bold;
+            font-size: 14px;
         }
 
-        .search-btn { background: #1e40af; color: white; }
-        .reset { background: #e2e8f0; color: #1e293b; }
+        .search-btn {
+            background: #167a70;
+            color: white;
+        }
 
-        .table-wrapper { overflow-x: auto; }
+        .search-btn:hover {
+            background: #11645c;
+        }
+
+        .reset {
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 900px;
+            min-width: 950px;
         }
 
         th, td {
-            padding: 13px;
+            padding: 14px;
             text-align: left;
             border-bottom: 1px solid #e2e8f0;
             vertical-align: top;
+            font-size: 14px;
         }
 
-        th { background: #f8fafc; }
+        th {
+            background: #f8fafc;
+            color: #334155;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
 
         .status {
             display: inline-block;
-            padding: 5px 10px;
+            padding: 6px 10px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
             text-transform: capitalize;
         }
 
-        .pending { background: #fef3c7; color: #92400e; }
-        .approved { background: #dcfce7; color: #166534; }
-        .rejected { background: #fee2e2; color: #991b1b; }
+        .pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .approved {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
 
         .review-form {
             min-width: 190px;
@@ -104,56 +177,132 @@
 
         .review-form textarea {
             width: 100%;
-            margin: 7px 0;
-            min-height: 60px;
+            margin: 8px 0;
+            min-height: 65px;
             resize: vertical;
         }
 
         .review-form select {
             width: 100%;
-            margin-bottom: 7px;
+            margin-bottom: 8px;
         }
 
         .review-btn {
-            background: #1e40af;
+            background: #167a70;
             color: white;
             width: 100%;
+        }
+
+        .review-btn:hover {
+            background: #11645c;
         }
 
         .success {
             background: #dcfce7;
             color: #166534;
-            padding: 12px;
-            border-radius: 6px;
+            padding: 13px 16px;
+            border-radius: 8px;
             margin-bottom: 15px;
+            border: 1px solid #bbf7d0;
         }
 
         .error {
             background: #fee2e2;
             color: #991b1b;
-            padding: 12px;
-            border-radius: 6px;
+            padding: 13px 16px;
+            border-radius: 8px;
             margin-bottom: 15px;
+            border: 1px solid #fecaca;
         }
 
-        .validation-error {
-            color: #b91c1c;
-            margin-bottom: 15px;
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #64748b;
         }
 
-        .back {
+        .pagination {
+            margin-top: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 13px;
+        }
+
+        .pagination-info {
+            color: #64748b;
+        }
+
+        .pagination-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .pagination-links a,
+        .pagination-links span {
             display: inline-block;
-            margin-bottom: 15px;
-            color: #1e40af;
+            padding: 8px 12px;
+            border-radius: 6px;
             text-decoration: none;
+            font-size: 13px;
+        }
+
+        .pagination-links a {
+            background: #f1f5f9;
+            color: #12305a;
+        }
+
+        .pagination-links a:hover {
+            background: #e2e8f0;
+        }
+
+        .pagination-links .active {
+            background: #12305a;
+            color: white;
             font-weight: bold;
         }
 
-        .pagination { margin-top: 20px; }
+        .pagination-links .disabled {
+            background: #f1f5f9;
+            color: #94a3b8;
+        }
 
         @media (max-width: 600px) {
-            body { padding: 12px; }
-            .panel { padding: 12px; }
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .panel {
+                padding: 15px;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+
+            .filters input,
+            .filters select,
+            .filters button,
+            .filters .reset {
+                width: 100%;
+            }
+
+            .pagination {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
     </style>
 </head>
@@ -161,13 +310,15 @@
 <body>
 <div class="container">
 
-    <a href="{{ route('dashboard') }}" class="back">
-        ← Back to Dashboard
-    </a>
-
     <div class="header">
-        <h1>Gate Override Management</h1>
-        <p>Review and manage manual gate access requests.</p>
+        <div>
+            <h1>Gate Override Management</h1>
+            <p>Review and manage manual gate access requests.</p>
+        </div>
+
+        <a href="{{ route('dashboard') }}" class="back">
+            Back to Dashboard
+        </a>
     </div>
 
     @if (session('success'))
@@ -306,7 +457,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="7" style="text-align:center;">
+                        <td colspan="7" class="empty">
                             No gate override requests found.
                         </td>
                     </tr>
@@ -316,7 +467,46 @@
         </div>
 
         <div class="pagination">
-            {{ $overrides->links() }}
+
+            <div class="pagination-info">
+                Showing
+                {{ $overrides->firstItem() ?? 0 }}
+                to
+                {{ $overrides->lastItem() ?? 0 }}
+                of
+                {{ $overrides->total() }} records
+            </div>
+
+            @if ($overrides->hasPages())
+
+                <div class="pagination-links">
+
+                    @if ($overrides->onFirstPage())
+                        <span class="disabled">Previous</span>
+                    @else
+                        <a href="{{ $overrides->previousPageUrl() }}">Previous</a>
+                    @endif
+
+                    @foreach ($overrides->getUrlRange(1, $overrides->lastPage()) as $page => $url)
+
+                        @if ($page == $overrides->currentPage())
+                            <span class="active">{{ $page }}</span>
+                        @else
+                            <a href="{{ $url }}">{{ $page }}</a>
+                        @endif
+
+                    @endforeach
+
+                    @if ($overrides->hasMorePages())
+                        <a href="{{ $overrides->nextPageUrl() }}">Next</a>
+                    @else
+                        <span class="disabled">Next</span>
+                    @endif
+
+                </div>
+
+            @endif
+
         </div>
     </div>
 

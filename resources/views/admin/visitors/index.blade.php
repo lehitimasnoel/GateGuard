@@ -13,48 +13,69 @@
 
         body {
             margin: 0;
-            padding: 30px;
-            background: #f1f5f9;
             font-family: Arial, sans-serif;
+            background: #f1f5f9;
             color: #1e293b;
         }
 
-        .container {
-            max-width: 1250px;
-            margin: auto;
+        header {
+            background: #12305a;
+            color: white;
+            padding: 22px 30px;
         }
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 25px;
+        header h1 {
+            margin: 0 0 8px;
         }
 
-        h1 {
-            color: #12305a;
-            margin-bottom: 5px;
+        header p {
+            margin: 0;
+            color: #dbeafe;
         }
 
-        .subtitle {
-            color: #64748b;
+        main {
+            max-width: 1300px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .top-actions {
+            margin-bottom: 22px;
         }
 
         .back-link {
-            background: #12305a;
+            display: inline-block;
+            background: #167a70;
             color: white;
             padding: 11px 18px;
             text-decoration: none;
-            border-radius: 7px;
+            border-radius: 6px;
+            font-weight: bold;
         }
 
-        .card {
+        .back-link:hover {
+            background: #115e59;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h2 {
+            color: #12305a;
+            margin-bottom: 7px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+        }
+
+        .panel {
             background: white;
             padding: 25px;
             border-radius: 12px;
-            box-shadow: 0 4px 15px #0000000d;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 3px 12px #0000000d;
         }
 
         .filters {
@@ -68,28 +89,48 @@
             width: 100%;
             padding: 12px;
             border: 1px solid #cbd5e1;
-            border-radius: 7px;
+            border-radius: 6px;
             font-size: 14px;
+            background: white;
+            color: #1e293b;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #167a70;
+            box-shadow: 0 0 0 3px #167a7020;
         }
 
         button, .reset-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             padding: 12px 17px;
             border: none;
-            border-radius: 7px;
+            border-radius: 6px;
             cursor: pointer;
             font-size: 14px;
+            font-weight: bold;
             text-decoration: none;
-            text-align: center;
+            white-space: nowrap;
         }
 
         .search-btn {
-            background: #12305a;
+            background: #167a70;
             color: white;
+        }
+
+        .search-btn:hover {
+            background: #115e59;
         }
 
         .reset-btn {
             background: #e2e8f0;
             color: #334155;
+        }
+
+        .reset-btn:hover {
+            background: #cbd5e1;
         }
 
         .summary {
@@ -99,6 +140,7 @@
         }
 
         .table-wrapper {
+            width: 100%;
             overflow-x: auto;
         }
 
@@ -113,11 +155,23 @@
             border-bottom: 1px solid #e2e8f0;
             text-align: left;
             vertical-align: middle;
+            font-size: 14px;
         }
 
         th {
             background: #f8fafc;
-            color: #334155;
+            color: #12305a;
+            font-weight: bold;
+        }
+
+        td small {
+            display: inline-block;
+            margin-top: 5px;
+            color: #64748b;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
         }
 
         .reference {
@@ -160,44 +214,88 @@
             color: #64748b;
         }
 
+        /* Pagination */
         .pagination {
             margin-top: 22px;
-        }
-
-        .pagination nav {
             display: flex;
             justify-content: space-between;
+            align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 15px;
         }
 
-        .pagination a, .pagination span {
-            display: inline-block;
-            padding: 7px 11px;
-            border: 1px solid #e2e8f0;
-            border-radius: 5px;
-            margin: 2px;
+        .pagination-info {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .pagination-buttons {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .page-button, .page-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 36px;
+            height: 36px;
+            padding: 0 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            background: white;
+            color: #334155;
             text-decoration: none;
-            color: #12305a;
+            font-size: 13px;
+            font-weight: bold;
         }
 
-        @media (max-width: 850px) {
-            body {
-                padding: 15px;
-            }
+        .page-button:hover, .page-number:hover {
+            background: #ccfbf1;
+            color: #115e59;
+        }
 
+        .page-number.active {
+            background: #167a70;
+            border-color: #167a70;
+            color: white;
+        }
+
+        .page-button.disabled {
+            color: #94a3b8;
+            background: #f1f5f9;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 950px) {
             .filters {
                 grid-template-columns: 1fr 1fr;
             }
-
-            .card {
-                padding: 15px;
-            }
         }
 
-        @media (max-width: 500px) {
+        @media (max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            main {
+                margin: 25px auto;
+                padding: 0 12px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+
             .filters {
                 grid-template-columns: 1fr;
+            }
+
+            .pagination {
+                flex-direction: column;
+                align-items: flex-start;
             }
         }
     </style>
@@ -205,24 +303,29 @@
 
 <body>
 
-<div class="container">
+<header>
+    <h1>GateGuard Administrator</h1>
+    <p>School Gate Access Management System</p>
+</header>
 
-    <div class="header">
-        <div>
-            <h1>All Visitor Registrations</h1>
-            <p class="subtitle">
-                View and search all GateGuard visitor applications.
-            </p>
-        </div>
+<main>
 
+    <div class="top-actions">
         <a href="{{ route('dashboard') }}" class="back-link">
-            Back to Dashboard
+            ← Back to Dashboard
         </a>
     </div>
 
-    <div class="card">
+    <div class="page-heading">
+        <h2>All Visitor Registrations</h2>
+        <p>View and search all GateGuard visitor applications.</p>
+    </div>
 
-        <form method="GET" action="{{ route('admin.visitors.index') }}" class="filters">
+    <div class="panel">
+
+        <form method="GET"
+              action="{{ route('admin.visitors.index') }}"
+              class="filters">
 
             <input
                 type="text"
@@ -337,15 +440,48 @@
 
             </div>
 
-            <div class="pagination">
-                {{ $visitors->links() }}
-            </div>
+            @if ($visitors->hasPages())
+                <div class="pagination">
+
+                    <div class="pagination-info">
+                        Showing {{ $visitors->firstItem() }} to
+                        {{ $visitors->lastItem() }} of
+                        {{ $visitors->total() }} results
+                    </div>
+
+                    <div class="pagination-buttons">
+
+                        @if ($visitors->onFirstPage())
+                            <span class="page-button disabled">← Previous</span>
+                        @else
+                            <a href="{{ $visitors->previousPageUrl() }}"
+                               class="page-button">← Previous</a>
+                        @endif
+
+                        @foreach ($visitors->getUrlRange(1, $visitors->lastPage()) as $page => $url)
+                            @if ($page == $visitors->currentPage())
+                                <span class="page-number active">{{ $page }}</span>
+                            @else
+                                <a href="{{ $url }}" class="page-number">{{ $page }}</a>
+                            @endif
+                        @endforeach
+
+                        @if ($visitors->hasMorePages())
+                            <a href="{{ $visitors->nextPageUrl() }}"
+                               class="page-button">Next →</a>
+                        @else
+                            <span class="page-button disabled">Next →</span>
+                        @endif
+
+                    </div>
+                </div>
+            @endif
 
         @endif
 
     </div>
 
-</div>
+</main>
 
 </body>
 </html>

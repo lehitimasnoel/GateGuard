@@ -13,81 +13,112 @@
 
         body {
             margin: 0;
+            padding: 30px;
             font-family: Arial, sans-serif;
             background: #f1f5f9;
             color: #1e293b;
         }
 
-        header {
-            background: #1e40af;
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .header {
+            background: #12305a;
             color: white;
-            padding: 20px 30px;
+            padding: 25px 30px;
+            border-radius: 12px;
+            margin-bottom: 25px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 15px;
         }
 
-        header h2 {
+        .header h1 {
+            margin: 0 0 8px;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            color: #dbeafe;
             margin: 0;
         }
 
         .back {
             color: white;
             text-decoration: none;
-            background: #1d4ed8;
-            padding: 10px 16px;
-            border-radius: 6px;
+            background: #167a70;
+            padding: 11px 18px;
+            border-radius: 7px;
+            font-weight: bold;
         }
 
-        .container {
-            max-width: 1400px;
-            margin: 30px auto;
-            padding: 0 20px;
+        .back:hover {
+            background: #11645c;
         }
 
         .panel {
             background: white;
-            padding: 22px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,.06);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #0000000d;
             margin-bottom: 22px;
+        }
+
+        .panel h2 {
+            color: #12305a;
+            margin-top: 0;
+        }
+
+        .description {
+            color: #64748b;
         }
 
         .filters {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
             gap: 12px;
+            margin-top: 20px;
         }
 
-        input, select, button {
+        input, select {
             width: 100%;
             padding: 11px;
             border: 1px solid #cbd5e1;
             border-radius: 6px;
             font-size: 14px;
+            background: white;
         }
 
         button {
-            background: #1d4ed8;
+            width: 100%;
+            padding: 11px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            background: #167a70;
             color: white;
             border: none;
             cursor: pointer;
         }
 
         button:hover {
-            background: #1e40af;
+            background: #11645c;
         }
 
         .reset {
             display: inline-block;
+            width: 100%;
             padding: 11px;
             text-align: center;
             text-decoration: none;
             background: #e2e8f0;
             color: #1e293b;
             border-radius: 6px;
+            font-size: 14px;
         }
 
         .table-wrapper {
@@ -101,20 +132,27 @@
         }
 
         th, td {
-            padding: 13px;
+            padding: 14px;
             border-bottom: 1px solid #e2e8f0;
             text-align: left;
             font-size: 13px;
+            vertical-align: top;
         }
 
         th {
             background: #f8fafc;
-            color: #475569;
+            color: #334155;
+            font-size: 12px;
+            text-transform: uppercase;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
         }
 
         .badge {
             display: inline-block;
-            padding: 5px 9px;
+            padding: 6px 10px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
@@ -133,41 +171,99 @@
 
         .empty {
             text-align: center;
-            padding: 30px;
+            padding: 35px;
             color: #64748b;
         }
 
-        .pagination {
-            margin-top: 20px;
+        .record-count {
+            color: #64748b;
+            margin-bottom: 18px;
         }
 
-        .pagination nav {
+        .record-count strong {
+            color: #12305a;
+        }
+
+        
+        
+        .pagination {
+            margin-top: 22px;
             display: flex;
             justify-content: space-between;
+            align-items: center;
             flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .pagination svg {
-            width: 16px;
-            height: 16px;
-        }
-
-        .pagination p {
+            gap: 12px;
             font-size: 13px;
         }
 
+        .pagination-info {
+            color: #64748b;
+        }
+
+        .pagination-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .pagination-links a,
+        .pagination-links span {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .pagination-links a {
+            background: #f1f5f9;
+            color: #12305a;
+        }
+
+        .pagination-links a:hover {
+            background: #e2e8f0;
+        }
+
+        .pagination-links .active {
+            background: #12305a;
+            color: white;
+            font-weight: bold;
+        }
+
+        .pagination-links .disabled {
+            background: #f1f5f9;
+            color: #94a3b8;
+        }
+
         @media (max-width: 600px) {
-            header {
-                padding: 18px;
+            .pagination {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
             }
 
-            .container {
-                padding: 0 12px;
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
             }
 
             .panel {
                 padding: 15px;
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -175,15 +271,27 @@
 
 <body>
 
-<header>
-    <h2>GateGuard | Access Logs</h2>
-    <a href="{{ route('dashboard') }}" class="back">Back to Dashboard</a>
-</header>
-
 <div class="container">
 
+    <div class="header">
+        <div>
+            <h1>Access Logs</h1>
+            <p class="subtitle">
+                Monitor visitor entry attempts, QR scan results, and access history.
+            </p>
+        </div>
+
+        <a href="{{ route('dashboard') }}" class="back">
+            Back to Dashboard
+        </a>
+    </div>
+
     <div class="panel">
-        <h3>Search and Filter Access Records</h3>
+
+        <h2>Search and Filter Access Records</h2>
+        <p class="description">
+            Find access records using visitor information, result, event type, or date.
+        </p>
 
         <form method="GET" action="{{ route('admin.access-logs.index') }}">
             <div class="filters">
@@ -229,12 +337,14 @@
 
             </div>
         </form>
+
     </div>
 
     <div class="panel">
-        <h3>Access History</h3>
 
-        <p>
+        <h2>Access History</h2>
+
+        <p class="record-count">
             Total records on this page:
             <strong>{{ $accessLogs->count() }}</strong>
         </p>
@@ -306,9 +416,51 @@
             </table>
         </div>
 
-        <div class="pagination">
-            {{ $accessLogs->links() }}
+        
+<div class="pagination">
+
+    <div class="pagination-info">
+        Showing
+        {{ $accessLogs->firstItem() ?? 0 }}
+        to
+        {{ $accessLogs->lastItem() ?? 0 }}
+        of
+        {{ $accessLogs->total() }} records
+    </div>
+
+    @if ($accessLogs->hasPages())
+
+        <div class="pagination-links">
+
+            @if ($accessLogs->onFirstPage())
+                <span class="disabled">Previous</span>
+            @else
+                <a href="{{ $accessLogs->previousPageUrl() }}">Previous</a>
+            @endif
+
+            @foreach ($accessLogs->getUrlRange(1, $accessLogs->lastPage()) as $page => $url)
+
+                @if ($page == $accessLogs->currentPage())
+                    <span class="active">{{ $page }}</span>
+                @else
+                    <a href="{{ $url }}">{{ $page }}</a>
+                @endif
+
+            @endforeach
+
+            @if ($accessLogs->hasMorePages())
+                <a href="{{ $accessLogs->nextPageUrl() }}">Next</a>
+            @else
+                <span class="disabled">Next</span>
+            @endif
+
         </div>
+
+    @endif
+
+</div>
+
+
     </div>
 
 </div>
