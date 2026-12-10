@@ -191,6 +191,13 @@
             <span class="card-action">Manage Kiosk Devices →</span>
         </a>
 
+         <!-- Device Events -->
+        <a href="{{ route('admin.device-events.index') }}" class="card">
+            <h3>Device Events</h3>
+            <p>Monitor kiosk errors, warnings, and connection events.</p>
+            <span class="card-action">View Device Events →</span>
+        </a>
+
 
         <!-- Reports -->
         <div class="card placeholder">

@@ -9,6 +9,7 @@ use App\Http\Controllers\VisitorManagementController;
 use App\Http\Controllers\VisitorPassManagementController;
 use App\Http\Controllers\AccessLogController;
 use App\Http\Controllers\KioskDeviceController;
+use App\Http\Controllers\DeviceEventController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -67,6 +68,13 @@ Route::post('/admin/kiosk-devices/{id}/toggle-status', [KioskDeviceController::c
 
 Route::post('/admin/kiosk-devices/{id}/rotate-secret', [KioskDeviceController::class, 'rotateSecret'])
     ->name('admin.kiosk-devices.rotate-secret');
+
+    // Device Events Monitoring
+Route::get('/admin/device-events', [DeviceEventController::class, 'index'])
+    ->name('admin.device-events.index');
+
+Route::post('/admin/device-events/{id}/acknowledge', [DeviceEventController::class, 'acknowledge'])
+    ->name('admin.device-events.acknowledge');
 });
 
 Route::middleware(['auth', 'role:security_guard'])->group(function () {
