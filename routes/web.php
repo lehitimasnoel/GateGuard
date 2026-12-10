@@ -10,6 +10,8 @@ use App\Http\Controllers\VisitorPassManagementController;
 use App\Http\Controllers\AccessLogController;
 use App\Http\Controllers\KioskDeviceController;
 use App\Http\Controllers\DeviceEventController;
+use App\Http\Controllers\GateOverrideController;
+use App\Http\Controllers\GuardGateOverrideController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -75,12 +77,26 @@ Route::get('/admin/device-events', [DeviceEventController::class, 'index'])
 
 Route::post('/admin/device-events/{id}/acknowledge', [DeviceEventController::class, 'acknowledge'])
     ->name('admin.device-events.acknowledge');
+
+    // Gate Override Management
+Route::get('/admin/gate-overrides', [GateOverrideController::class, 'index'])
+    ->name('admin.gate-overrides.index');
+
+Route::post('/admin/gate-overrides/{id}/review', [GateOverrideController::class, 'review'])
+    ->name('admin.gate-overrides.review');
 });
 
 Route::middleware(['auth', 'role:security_guard'])->group(function () {
     Route::get('/guard/dashboard', function () {
         return view('dashboard.guard');
     })->name('guard.dashboard');
+
+    // Guard Gate Override Requests
+Route::get('/guard/gate-overrides', [GuardGateOverrideController::class, 'index'])
+    ->name('guard.gate-overrides.index');
+
+Route::post('/guard/gate-overrides', [GuardGateOverrideController::class, 'store'])
+    ->name('guard.gate-overrides.store');
 });
 
 // Public Visitor Registration

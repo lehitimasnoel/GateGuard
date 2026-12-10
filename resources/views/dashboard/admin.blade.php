@@ -176,12 +176,11 @@
         </a>
 
 
-        <!-- Gate Overrides -->
-        <div class="card placeholder">
+        <a href="{{ route('admin.gate-overrides.index') }}" class="card">
             <h3>Gate Overrides</h3>
-            <p>Review manual access requests.</p>
-            <span class="card-action">Coming Soon</span>
-        </div>
+            <p>Review and manage manual access requests.</p>
+            <span class="card-action">Manage Gate Overrides →</span>
+        </a>
 
       
         <!-- Kiosk Devices -->
